@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLB Nghệ Thuật - THPT Đông Triều </title>
+    <style>
+        /* Reuse styles from index.html and add specific ones */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - same as index */
+        header {
+            background-color: #1e3c72;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: #2a5298;
+        }
+        
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(rgba(142, 45, 226, 0.85), rgba(74, 0, 224, 0.9)), 
+                        url('hinhanhvavideo/caulacbonghethuat.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .page-banner h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Arts Section */
+        .arts-section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8e2de2;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #ff6b6b;
+        }
+        
+        .arts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+        
+        .art-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .art-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .art-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .art-content {
+            padding: 1.5rem;
+        }
+        
+        .art-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #8e2de2;
+        }
+        
+        .art-details {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .art-details li {
+            margin-bottom: 8px;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .art-details li:before {
+            content: '♪';
+            position: absolute;
+            left: 0;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background-color: #f9f0ff;
+            padding: 4rem 0;
+            margin: 3rem 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(142, 45, 226, 0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Footer - same as index */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-col {
+            flex: 0 0 30%;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b6b;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #8e2de2;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #ff6b6b;
+            padding-left: 5px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background-color: #8e2de2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background-color: #7a1fd9;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            .nav-menu {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+            
+            .page-banner h1 {
+                font-size: 2.2rem;
+            }
+            
+            .arts-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-col {
+                flex: 0 0 100%;
+            }
+        }
+        html {scroll-behavior: smooth;} 
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/color/96/000000/school.png" alt="Logo trường">
+                <span>THPT Đông Triều</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="thethao.html">Thể Thao</a></li>
+                <li><a href="nghethuat.html" class="active">Nghệ Thuật</a></li>
+                <li><a href="dangki.html">Đăng Ký</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Câu Lạc Bộ Nghệ Thuật</h1>
+            <p>Khơi nguồn cảm hứng - Tỏa sáng tài năng - Kết nối tâm hồn</p>
+        </div>
+    </section>
+    
+    <!-- Arts Section -->
+    <section class="arts-section">
+        <div class="container">
+            <h2 class="section-title" id="van-nghe">Các Bộ Môn Nghệ Thuật</h2>
+            
+            <div class="arts-grid">
+                <div class="art-card" id="am-nhac" >
+                    <img src="hinhanhvavideo/amnhac.png" alt="Âm nhạc" class="art-img">
+                    <div class="art-content">
+                        <h3>Âm Nhạc</h3>
+                        <p>Khám phá thế giới âm nhạc với các lớp thanh nhạc, nhạc cụ (piano, guitar, trống). Tham gia đội hợp xướng, ban nhạc học sinh.</p>
+                        <ul class="art-details">
+                            <li>Lớp thanh nhạc: Thứ 2 & Thứ 4</li>
+                            <li>Lớp guitar: Thứ 3 & Thứ 5</li>
+                            <li>Lớp piano: Thứ 6 & Thứ 7</li>
+                            <li>Giáo viên: Cô Nguyễn Thị M</li>
+                        </ul>
+                        <a href="dangki.html?mon=am-nhac" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+                
+                <div class="art-card" id="hoi-hoa" >
+                    <img src="hinhanhvavideo/hoihoa.png" alt="Hội họa" class="art-img">
+                    <div class="art-content">
+                        <h3>Hội Họa</h3>
+                        <p>Sáng tạo với màu sắc, phát triển khả năng quan sát và biểu đạt. Các lớp vẽ chì, màu nước, sơn dầu, digital art.</p>
+                        <ul class="art-details">
+                            <li>Lớp vẽ cơ bản: Thứ 2 & Thứ 6</li>
+                            <li>Lớp vẽ nâng cao: Thứ 3 & Thứ 5</li>
+                            <li>Digital art: Thứ 4 & Chủ nhật</li>
+                            <li>Giáo viên: Thầy Trần Văn N</li>
+                        </ul>
+                        <a href="dangki.html?mon=hoi-hoa" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+                
+                <div class="art-card" id="mua-khieu-vu" >
+                    <img src="hinhanhvavideo/mua.png" alt="Múa" class="art-img">
+                    <div class="art-content">
+                        <h3>Múa & Khiêu Vũ</h3>
+                        <p>Rèn luyện sự dẻo dai, cảm thụ âm nhạc và nghệ thuật biểu diễn. Các thể loại: múa hiện đại, múa dân gian, dance sport.</p>
+                        <ul class="art-details">
+                            <li>Múa hiện đại: Thứ 2 & Thứ 4</li>
+                            <li>Múa dân gian: Thứ 3 & Thứ 5</li>
+                            <li>Dance sport: Thứ 6 & Thứ 7</li>
+                            <li>Giáo viên: Cô Lê Thị O</li>
+                        </ul>
+                        <a href="dangki.html?mon=mua" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+                
+                <div class="art-card">
+                    <img src="hinhanhvavideo/kich.png" alt="Kịch" class="art-img">
+                    <div class="art-content">
+                        <h3>Kịch & Diễn Xuất</h3>
+                        <p>Phát triển kỹ năng diễn xuất, tự tin trước đám đông. Tham gia sân khấu hóa tác phẩm văn học, kịch ngắn, hài kịch.</p>
+                        <ul class="art-details">
+                            <li>Diễn xuất cơ bản: Thứ 3 & Thứ 5</li>
+                            <li>Kịch nói: Thứ 4 & Thứ 6</li>
+                            <li>Biên kịch: Thứ 7 sáng</li>
+                            <li>Giáo viên: Thầy Phạm Văn P</li>
+                        </ul>
+                        <a href="dangki.html?mon=kich" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+                
+                <div class="art-card">
+                    <img src="hinhanhvavideo/nhiepanh.png" alt="Nhiếp ảnh" class="art-img">
+                    <div class="art-content">
+                        <h3>Nhiếp Ảnh & Phim</h3>
+                        <p>Ghi lại khoảnh khắc, kể chuyện bằng hình ảnh. Học cách sử dụng máy ảnh, bố cục, ánh sáng và chỉnh sửa ảnh.</p>
+                        <ul class="art-details">
+                            <li>Nhiếp ảnh cơ bản: Thứ 2 & Thứ 4</li>
+                            <li>Quay phim: Thứ 3 & Thứ 5</li>
+                            <li>Chỉnh sửa ảnh: Thứ 6 & CN</li>
+                            <li>Giáo viên: Thầy Hoàng Văn Q</li>
+                        </ul>
+                        <a href="dangki.html?mon=nhiep-anh" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+                
+                <div class="art-card">
+                    <img src="hinhanhvavideo/vanhoc.png" alt="Văn học" class="art-img">
+                    <div class="art-content">
+                        <h3>Văn Học Sáng Tác</h3>
+                        <p>Nuôi dưỡng tâm hồn, phát triển khả năng viết lách. Tham gia câu lạc bộ sáng tác thơ văn, viết báo tường, truyện ngắn.</p>
+                        <ul class="art-details">
+                            <li>Sáng tác thơ: Thứ 3 hàng tuần</li>
+                            <li>Viết truyện ngắn: Thứ 5 hàng tuần</li>
+                            <li>Bình văn học: Thứ 7 hàng tuần</li>
+                            <li>Giáo viên: Cô Đặng Thị R</li>
+                        </ul>
+                        <a href="dangki.html?mon=van-hoc" class="btn">Đăng Ký Tham Gia</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- External Links -->
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="color: #8e2de2; margin-bottom: 1.5rem;">Liên Kết Nghệ Thuật</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                    <a href="https://vietnamarts.vn/" target="_blank" class="btn" style="background-color: #8e2de2;">Tạp Chí Nghệ Thuật</a>
+                    <a href="https://hocvienmythuatvietnam.edu.vn/" target="_blank" class="btn" style="background-color: #8e2de2;">Học Viện Mỹ Thuật</a>
+                    <a href="https://hocvienamnhac.vn/" target="_blank" class="btn" style="background-color: #8e2de2;">Học Viện Âm Nhạc</a>
+                    <a href="https://www.youtube.com/c/ArtForKidsHub" target="_blank" class="btn" style="background-color: #8e2de2;">Kênh Vẽ Cho Trẻ Em</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="gallery" id="thu-vien-tac-pham" >
+        <div class="container">
+            <h2 class="section-title">Thư Viện Tác Phẩm</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat1.png" alt="Tranh vẽ học sinh">
+                    <div class="gallery-overlay">
+                        <h4>Tranh "Mùa Hè Xanh"</h4>
+                        <p>Tác giả: Nguyễn Thu Hà (11A2)</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat2.png" alt="Biểu diễn âm nhạc">
+                    <div class="gallery-overlay">
+                        <h4>Đêm nhạc "Tuổi Học Trò"</h4>
+                        <p>Ban nhạc học sinh ĐT</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat3.png" alt="Vở kịch học sinh">
+                    <div class="gallery-overlay">
+                        <h4>Vở kịch "Lá Thư Mùa Đông"</h4>
+                        <p>Đội kịch CLB Nghệ Thuật</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat4.png" alt="Múa dân gian">
+                    <div class="gallery-overlay">
+                        <h4>Tiết mục múa "Trống Cơm"</h4>
+                        <p>Đội múa dân gian ĐT</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat5.png" alt="Triển lãm tranh">
+                    <div class="gallery-overlay">
+                        <h4>Triển lãm "Sắc Màu Tuổi Trẻ"</h4>
+                        <p>Tháng 10/2026</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="hinhanhvavideo/nghethuat6.png" alt="Lớp học vẽ">
+                    <div class="gallery-overlay">
+                        <h4>Lớp học vẽ ngoài trời</h4>
+                        <p>CLB Hội Họa ĐT</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" class="back-btn">← Quay lại Trang Chủ</a>
+                <br><br>
+                <a href="#am-nhac" class="back-btn">🎵 Âm Nhạc</a>
+                <a href="#hoi-hoa" class="back-btn">🎨 Hội Họa</a>
+                <a href="#mua-khieu-vu" class="back-btn">💃 Múa & Khiêu Vũ</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Liên Hệ CLB Nghệ Thuật</h3>
+                    <ul class="footer-links">
+                        <li><strong>Email:</strong> nghethuat@thptdongtrieu.edu.vn</li>
+                        <li><strong>ĐT:</strong> 0902 345 678</li>
+                        <li><strong>Fanpage:</strong> <a href="http://ffacebook.com/profile.php?id=100063692854335"> CLB Nghệ Thuật ĐT </a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Liên Kết Nhanh</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trang Chủ</a></li>
+                        <li><a href="thethao.html">CLB Thể Thao</a></li>
+                        <li><a href="nghethuat.html">CLB Nghệ Thuật</a></li>
+                        <li><a href="dangki.html">Đăng Ký Thành Viên</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Sự Kiện Sắp Diễn Ra</h3>
+                    <ul class="footer-links">
+                        <li><strong>20/11:</strong> Đêm nhạc tri ân thầy cô</li>
+                        <li><strong>25/12:</strong> Triển lãm "Giáng Sinh Yêu Thương"</li>
+                        <li><strong>30/1:</strong> Chương trình Tết học đường</li>
+                        <li><a href="#thu-vien-tac-pham">Thư viện tác phẩm</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 CLB Nghệ Thuật - THPT Đông Triều</p>
+                <p><a href="index.html" style="color: #aaa;">Quay về trang chủ</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Highlight active navigation
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+        
+        // Gallery hover effect
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.querySelector('img').style.transform = 'scale(1.1)';
+                this.querySelector('.gallery-overlay').style.transform = 'translateY(0)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.querySelector('img').style.transform = 'scale(1)';
+                this.querySelector('.gallery-overlay').style.transform = 'translateY(100%)';
+            });
+        });
+    </script>
+</body>
+</html>

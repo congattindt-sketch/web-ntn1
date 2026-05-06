@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Câu Lạc Bộ - THPT Đông Triều </title>
+    <style>
+        /* Reuse styles from index.html and add specific ones */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header - same as index */
+        header {
+            background-color: #1e3c72;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: #2a5298;
+        }
+        
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(rgba(255, 107, 107, 0.85), rgba(255, 82, 82, 0.9)), 
+                        url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .page-banner h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Registration Section */
+        .registration-section {
+            padding: 2rem 0 5rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #ff6b6b;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #1e3c72;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #ff6b6b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .form-col {
+            flex: 0 0 50%;
+            padding: 0 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-col {
+                flex: 0 0 100%;
+            }
+        }
+        
+        .club-options {
+            margin: 2rem 0;
+        }
+        
+        .club-category {
+            margin-bottom: 2rem;
+        }
+        
+        .club-category h4 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .club-checkbox {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .checkbox-item {
+            flex: 0 0 calc(33.333% - 15px);
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .checkbox-item {
+                flex: 0 0 calc(50% - 15px);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .checkbox-item {
+                flex: 0 0 100%;
+            }
+        }
+        
+        .checkbox-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px 15px;
+            background-color: #f8f9ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .checkbox-item label:hover {
+            background-color: #eef2ff;
+            border-color: #ff6b6b;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background-color: #1e3c72;
+            transform: translateY(-3px);
+        }
+        
+        .terms {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f8f9ff;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .terms a {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        /* Footer - same as index */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-col {
+            flex: 0 0 30%;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b6b;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #2a5298;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #ff6b6b;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a5298;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            .nav-menu {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+            
+            .page-banner h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .footer-col {
+                flex: 0 0 100%;
+            }
+        }
+            .gender-group {
+                display: flex;
+                align-items: center;
+                gap: 25px;           /* khoảng cách Nam – Nữ */
+                height: 38px;        /* bằng input text */
+            }
+
+            .gender-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-weight: normal;
+                cursor: pointer;
+            }
+
+            .gender-item input[type="radio"] {
+                width: 14px;
+                height: 14px;
+                margin: 0;
+            }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="https://img.icons8.com/color/96/000000/school.png" alt="Logo trường">
+                <span>THPT Đông Triều</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="thethao.html">Thể Thao</a></li>
+                <li><a href="nghethuat.html">Nghệ Thuật</a></li>
+                <li><a href="dangki.html" class="active">Đăng Ký</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Đăng Ký Thành Viên Câu Lạc Bộ</h1>
+            <p>Tham gia ngay để khám phá đam mê, phát triển tài năng và kết nối với cộng đồng</p>
+        </div>
+    </section>
+    
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <div class="container">
+            <h2 class="section-title">Đơn Đăng Ký Thành Viên</h2>
+            
+            <div class="form-container">
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="fullName">Họ và Tên *</label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Nguyễn Văn A">
+                            </div>
+                        </div>
+                        
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="studentId">Mã số học sinh *</label>
+                                <input type="text" id="studentId" name="studentId" required placeholder="NBK2023XXX">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>Giới tính *</label>
+                                <div class="gender-group">
+                                    <label class="gender-item">
+                                        <input type="radio" name="gender" value="nam" required>
+                                        <span>Nam</span>
+                                    </label>
+                                    <label class="gender-item">
+                                        <input type="radio" name="gender" value="nu">
+                                        <span>Nữ</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="birthday">Ngày sinh *</label>
+                                <input type="date" id="birthday" name="birthday" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="class">Lớp *</label>
+                                <select id="class" name="class" required>
+                                    <option value="">Chọn lớp</option>
+                                    <option value="10A1">10A1</option>
+                                    <option value="10A2">10A2</option>
+                                    <option value="10A3">10A3</option>
+                                    <option value="11A1">11B1</option>
+                                    <option value="11A2">11B2</option>
+                                    <option value="11A3">11B3</option>
+                                    <option value="12A1">12C1</option>
+                                    <option value="12A2">12C2</option>
+                                    <option value="12A3">12C3</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="phone">Số điện thoại *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="0901 234 567">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="nguyenvana@gmail.com">
+                    </div>
+                    
+                    <div class="club-options">
+                        <h3 class="section-title" style="font-size: 1.8rem; text-align: left; margin-bottom: 1.5rem;">Chọn Câu Lạc Bộ</h3>
+                        
+                        <div class="club-category">
+                            <h4>CLB Thể Thao</h4>
+                            <div class="club-checkbox">
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="bongda">
+                                        <span>Bóng Đá</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="bongro">
+                                        <span>Bóng Rổ</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="caulong">
+                                        <span>Cầu Lông</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="boiloi">
+                                        <span>Bơi Lội</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="vothuat">
+                                        <span>Võ Thuật</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="covua">
+                                        <span>Cờ Vua</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="club-category">
+                            <h4>CLB Nghệ Thuật</h4>
+                            <div class="club-checkbox">
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="amnhac">
+                                        <span>Âm Nhạc</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="hoihoa">
+                                        <span>Hội Họa</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="mua">
+                                        <span>Múa & Khiêu Vũ</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="kich">
+                                        <span>Kịch & Diễn Xuất</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="nhiepanh">
+                                        <span>Nhiếp Ảnh & Phim</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="vanhoc">
+                                        <span>Văn Học Sáng Tác</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="club-category">
+                            <h4>CLB Khác</h4>
+                            <div class="club-checkbox">
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="hocthuat">
+                                        <span>Học Thuật</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="tinhnguyen">
+                                        <span>Tình Nguyện</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="congnghe">
+                                        <span>Công Nghệ</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input type="checkbox" name="club" value="ngoaingu">
+                                        <span>Ngoại Ngữ</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Kinh nghiệm/ Sở thích liên quan</label>
+                        <textarea id="experience" name="experience" rows="4" placeholder="Mô tả ngắn gọn về kinh nghiệm, sở thích hoặc lý do muốn tham gia câu lạc bộ..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schedule">Thời gian có thể tham gia</label>
+                        <select id="schedule" name="schedule">
+                            <option value="">Chọn khung giờ phù hợp</option>
+                            <option value="sang">Buổi sáng (T2-T6)</option>
+                            <option value="chieu">Buổi chiều (T2-T6)</option>
+                            <option value="toi">Buổi tối (T2-T6)</option>
+                            <option value="sangT7">Sáng thứ 7</option>
+                            <option value="chieuT7">Chiều thứ 7</option>
+                            <option value="cn">Chủ nhật</option>
+                            <option value="linhdong">Linh động theo lịch CLB</option>
+                        </select>
+                    </div>
+                    
+                    <div class="terms">
+                        <p>
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required style="width: auto; margin-right: 10px;">
+                            <label for="agreeTerms" style="display: inline; font-weight: normal;">
+                                Tôi đồng ý với <a href="#terms">Điều khoản và Điều kiện</a> của Câu lạc bộ. Tôi cam kết tham gia tích cực các hoạt động và tuân thủ nội quy của CLB.
+                            </label>
+                        </p>
+                    </div>
+                    
+                    <button type="submit" class="btn">Gửi Đơn Đăng Ký</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="index.html" class="back-btn">← Quay lại Trang Chủ</a>
+                    <a href="thethao.html" class="back-btn" style="margin-left: 10px; background-color: #8e2de2;">Xem CLB Thể Thao</a>
+                    <a href="nghethuat.html" class="back-btn" style="margin-left: 10px; background-color: #8e2de2;">Xem CLB Nghệ Thuật</a>
+                </div>
+            </div>
+            
+            <!-- Useful Links -->
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="color: #ff6b6b; margin-bottom: 1.5rem;">Liên Kết Hữu Ích</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                    <a href="https://forms.google.com" target="_blank" class="btn" style="background-color: #2a5298; padding: 10px 20px; width: auto;">Mẫu đơn Google Forms</a>
+                    <a href="https://drive.google.com" target="_blank" class="btn" style="background-color: #2a5298; padding: 10px 20px; width: auto;">Tải mẫu đơn in</a>
+                    <a href="https://www.youtube.com/watch?v=example" target="_blank" class="btn" style="background-color: #2a5298; padding: 10px 20px; width: auto;">Hướng dẫn đăng ký</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Thông Tin Đăng Ký</h3>
+                    <ul class="footer-links">
+                        <li><strong>Hạn đăng ký:</strong> 01/04/2026 </li>
+                        <li><strong>Lệ phí:</strong> Miễn phí năm đầu</li>
+                        <li><strong>Liên hệ đăng ký:</strong> Phòng Đoàn Trường</li>
+                        <li><strong>Thời gian làm việc:</strong> 7:30 - 17:00 (T2-T6)</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Liên Kết Nhanh</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Trang Chủ</a></li>
+                        <li><a href="thethao.html">CLB Thể Thao</a></li>
+                        <li><a href="nghethuat.html">CLB Nghệ Thuật</a></li>
+                        <li><a href="dangki.html">Đăng Ký Thành Viên</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Hỗ Trợ & Tư Vấn</h3>
+                    <ul class="footer-links">
+                        <li><strong>Nhân viên hỗ trợ 1:</strong> (84) 345 6789</li>
+                        <li><strong>Nhân viên hỗ trợ 2: <strong> 0903 456 789</li>
+                        <li><strong>Email hỗ trợ:</strong> hotro@thptdongtrieu.edu.vn</li>
+                        <li><a href="#ho-tro"> Gửi câu hỏi trực tuyến </a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 202 Đăng ký CLB - THPT Đông Triều</p>
+                <p><a href="index.html" style="color: #aaa;">Quay về trang chủ</a> | <a href="#chinh-sach" style="color: #aaa;">Chính sách bảo mật</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Highlight active navigation
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+        
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get selected clubs
+            const selectedClubs = [];
+            document.querySelectorAll('input[name="club"]:checked').forEach(checkbox => {
+                selectedClubs.push(checkbox.value);
+            });
+            
+            if (selectedClubs.length === 0) {
+                alert('Vui lòng chọn ít nhất một câu lạc bộ!');
+                return;
+            }
+            
+            // In a real application, you would send data to server here
+            // For demo purposes, we'll just show a success message
+            alert('Đăng ký thành công! Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.\n\nCâu lạc bộ đã chọn: ' + selectedClubs.join(', '));
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Pre-select clubs based on URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const mon = urlParams.get('mon');
+        if (mon) {
+            const clubCheckbox = document.querySelector(input[name="club"][value="${mon}"]);
+            if (clubCheckbox) {
+                clubCheckbox.checked = true;
+            }
+        }
+        
+        // Checkbox hover effect
+        document.querySelectorAll('.checkbox-item label').forEach(label => {
+            label.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#eef2ff';
+                this.style.borderColor = '#ff6b6b';
+            });
+            
+            label.addEventListener('mouseleave', function() {
+                const checkbox = this.querySelector('input');
+                if (!checkbox.checked) {
+                    this.style.backgroundColor = '#f8f9ff';
+                    this.style.borderColor = 'transparent';
+                }
+            });
+        });
+        
+        // Update label style when checkbox is checked
+        document.querySelectorAll('.checkbox-item input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const label = this.closest('label');
+                if (this.checked) {
+                    label.style.backgroundColor = '#e6f7ff';
+                    label.style.borderColor = '#ff6b6b';
+                } else {
+                    label.style.backgroundColor = '#f8f9ff';
+                    label.style.borderColor = 'transparent';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
