@@ -73,7 +73,7 @@
         
         /* Banner */
         .banner {
-            background: url('truong-thpt-dong-trieu-quang-ninh.jpg');
+            background: url("hinhanhvavideo/truong-thpt-dong-trieu-quang-ninh.jpg") no-repeat center center;
             background-size: cover;
             background-position: center;
             color: white;
